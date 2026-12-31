@@ -1,0 +1,32 @@
+{
+  "name": "stundenplan",
+  "private": true,
+  "version": "0.9.0-beta.1",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build && node -e \"require('node:fs').copyFileSync('dist/index.html', 'Stundenplan.html')\"",
+    "test": "vitest run",
+    "test:e2e": "playwright test",
+    "benchmark": "node bench/messen.mjs",
+    "anleitung": "node anleitung/bauen.mjs",
+    "format": "prettier --write src tests bench anleitung/bauen.mjs vite.config.ts",
+    "format:check": "prettier --check src tests bench anleitung/bauen.mjs vite.config.ts"
+  },
+  "dependencies": {
+    "preact": "^11.3.0"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.66.1",
+    "@types/node": "^26.6.12",
+    "prettier": "^3.10.3",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6",
+    "vite-plugin-singlefile": "^2.3.4",
+    "vitest": "^5.1.2"
+  },
+  "engines": {
+    "node": "^24.0.0 || >=26.0.0"
+  }
+}

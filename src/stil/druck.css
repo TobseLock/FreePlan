@@ -1,0 +1,174 @@
+/* Druckseite und Druckbild. Das Papier bleibt bewusst klassisch: schwarze Linien, weißer Grund. */
+.druckseite {
+  display: grid;
+  grid-template-columns: 376px 1fr;
+  height: 100%;
+}
+.druckseite aside {
+  overflow: auto;
+  padding: 18px 20px;
+  border-right: 1px solid var(--linie);
+}
+.druckseite .umschalter {
+  margin: 16px 0 8px;
+}
+.druckseite .umschalter button {
+  padding: 4px 11px;
+}
+.optionen {
+  margin: 18px 0;
+}
+.optionen label {
+  display: block;
+  margin: 8px 0;
+}
+.vorschau {
+  overflow: auto;
+  padding: 20px;
+  background: #c3c8de;
+}
+
+#druck {
+  display: none;
+}
+.blatt {
+  display: flex;
+  flex-direction: column;
+  width: 186mm;
+  height: 255mm;
+  margin: 0 auto 20px;
+  background: #fff;
+  color: #000;
+  font-family: Arial, sans-serif;
+}
+.blatt.quer {
+  width: 273mm;
+  height: 176mm;
+}
+.vorschau .blatt {
+  margin: 12mm auto 34mm;
+  outline: 12mm solid #fff;
+}
+.blatt header {
+  display: flex;
+  justify-content: space-between;
+  padding-bottom: 1.5mm;
+  border-bottom: 1px solid #000;
+}
+.blatt h1 {
+  margin: 4mm 0 3mm;
+  font-size: 18pt;
+  letter-spacing: 0;
+}
+.blatt footer {
+  margin-top: 3mm;
+  font-size: 8.5pt;
+  white-space: pre-wrap;
+}
+
+.druckraster {
+  display: grid;
+  flex: 1;
+  grid-template-columns: 24mm repeat(5, 1fr);
+  max-height: 190mm;
+  border: solid #000;
+  border-width: 2px 1px 1px 2px;
+}
+.druckkopf,
+.druckstunde {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+.druckkopf,
+.druckfeld {
+  border: solid #000;
+  border-width: 0 1px 1px 0;
+}
+.druckkopf {
+  font-size: 13pt;
+  font-weight: 700;
+}
+.druckkopf small {
+  font-size: 8pt;
+  font-weight: 400;
+}
+.druckkopf.pause,
+.druckfeld.pause {
+  border-bottom: 3px solid #000;
+}
+.druckstunde {
+  min-width: 0;
+  margin-bottom: 1px;
+  border-right: 1px solid #000;
+  overflow: hidden;
+  background: #fff;
+  text-align: center;
+}
+.druckstunde.vor-pause {
+  margin-bottom: 3px;
+}
+.druckstunde b {
+  font-size: 14pt;
+}
+.druckstunde small {
+  font-size: 8.5pt;
+}
+
+.blatt .gesamt {
+  margin-top: 0;
+  overflow: visible;
+}
+.blatt .gesamt table {
+  min-width: 0;
+  font-size: 8pt;
+}
+.blatt .gesamt th,
+.blatt .gesamt td {
+  height: 11mm;
+  padding: 1px 0;
+  overflow: hidden;
+  border-color: #000;
+}
+.blatt .gesamt th {
+  background: #fff;
+}
+.blatt .gesamt td {
+  font-size: 7pt;
+}
+.blatt .gesamt td small {
+  font-size: 5.5pt;
+}
+.blatt .gesamt .tagesbeginn {
+  border-left-color: #000;
+}
+.blatt.schwarzweiss .gesamt td {
+  background: #fff !important;
+  color: #000 !important;
+}
+
+@media print {
+  html,
+  body {
+    background: #fff;
+  }
+  #app {
+    display: none;
+  }
+  #druck {
+    display: block;
+  }
+  #druck .blatt {
+    margin: 0;
+    break-after: page;
+    break-inside: avoid;
+  }
+  #druck .blatt:last-child {
+    break-after: auto;
+  }
+  .blatt * {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+}

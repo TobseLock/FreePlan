@@ -1,0 +1,5 @@
+dist
+node_modules
+Stundenplan.html
+bench/loesungen.json
+package-lock.json

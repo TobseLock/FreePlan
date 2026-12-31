@@ -1,0 +1,419 @@
+/* Seite „Stundenplan“: Ansichtswahl, Raster, Ablage, Gesamtplan */
+.planseite {
+  display: grid;
+  grid-template: auto minmax(0, 1fr) / minmax(0, 1fr) 290px;
+  height: 100%;
+}
+.planseite.alle {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.ansichtswahl {
+  grid-column: 1 / -1;
+  display: flex;
+  gap: 8px 18px;
+  align-items: flex-start;
+  padding: 12px 20px;
+  border-bottom: 1px solid var(--linie);
+}
+.ansichtswahl .umschalter {
+  flex: none;
+}
+.ansichtswahl ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3px;
+  margin: 1px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.ansichtswahl li button {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  padding: 5px 10px;
+  border-color: transparent;
+  background: none;
+}
+.ansichtswahl li button:hover {
+  background: var(--blau-zart);
+}
+.ansichtswahl li button[aria-current='true'] {
+  border-color: var(--blau);
+  background: var(--blau-zart);
+  font-weight: 700;
+}
+.ansichtswahl small {
+  padding: 0 7px;
+  border-radius: 10px;
+  background: var(--marker);
+  color: #453300;
+  font-size: 12.5px;
+  font-weight: 600;
+}
+
+.rasterbereich {
+  display: flex;
+  flex-direction: column;
+  overflow: auto;
+  padding: 12px 20px;
+}
+.rasterbereich h1 small {
+  margin-left: 12px;
+  color: var(--leise);
+  font-size: 14.5px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.raster {
+  display: grid;
+  flex: 0 1 640px;
+  grid-template-columns: 76px repeat(5, minmax(84px, 1fr));
+  margin-top: 10px;
+  overflow: hidden;
+  border: 1px solid var(--linie-feld);
+  border-radius: 10px;
+  user-select: none;
+}
+.kopf {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: solid var(--linie-feld);
+  border-width: 0 0 1px 1px;
+  background: var(--flaeche-zart);
+  font-weight: 650;
+}
+.kopf.ecke {
+  grid-area: 1 / 1;
+}
+.kopf.ecke,
+.kopf.uhrzeit {
+  border-left: 0;
+}
+.uhrzeit {
+  gap: 8px;
+}
+.uhrzeit b {
+  font-size: 18px;
+}
+.uhrzeit small {
+  color: var(--leise);
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1.3;
+}
+.feld {
+  border: solid var(--linie-feld);
+  border-width: 0 0 1px 1px;
+}
+.pause {
+  border-bottom: 4px solid #8b94bd;
+}
+.feld.gesperrt,
+.sperrtabelle .gesperrt {
+  background: repeating-linear-gradient(45deg, #ced2e2 0 5px, #e6e8f1 5px 10px);
+}
+.feld.ungern,
+.sperrtabelle .ungern {
+  background: #fff0b0;
+}
+
+.stunde {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  min-height: 0;
+  padding: 2px;
+  border: 3px solid transparent;
+  border-left-width: 4px;
+  border-bottom-width: 4px;
+  border-radius: 11px;
+  background-clip: padding-box !important;
+  line-height: 1.22;
+  cursor: grab;
+}
+/* Feine Kontur, damit auch helle Fächer wie Musik als Block erkennbar sind */
+.stunde::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 7px;
+  box-shadow: inset 0 0 0 1px rgba(20, 24, 58, 0.3);
+  pointer-events: none;
+}
+.stunde.vor-pause {
+  border-bottom-width: 7px;
+}
+.stunde:hover:not(:disabled) {
+  border-color: transparent;
+  filter: brightness(0.95);
+}
+.stunde b {
+  font-size: 16.5px;
+}
+.stunde small {
+  max-width: 100%;
+  overflow: hidden;
+  font-size: 12.5px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.stunde.konflikt::after {
+  box-shadow: inset 0 0 0 4px #e00020;
+}
+.stunde.gewaehlt::after {
+  box-shadow:
+    inset 0 0 0 4px var(--blau),
+    0 0 0 3px var(--marker);
+}
+.schloss {
+  position: absolute;
+  top: 3px;
+  right: 4px;
+}
+.schloss .symbol {
+  display: block;
+  width: 15px;
+  height: 15px;
+  stroke-width: 2.2;
+}
+
+/* Mögliche Zielfelder, solange eine Stunde gewählt ist */
+.zielfeld {
+  z-index: 2;
+  min-height: 0;
+  margin: 2px 2px 3px 3px;
+  padding: 0;
+  border: 2px solid transparent;
+  border-radius: 7px;
+  background: none;
+}
+.zielfeld:hover:not(:disabled) {
+  filter: brightness(0.82);
+}
+.gut,
+.zielfeld.gut:hover:not(:disabled) {
+  border-color: #1b7a36;
+  background: rgba(40, 160, 70, 0.32);
+}
+.wunsch,
+.zielfeld.wunsch:hover:not(:disabled) {
+  border-color: #a97b00;
+  background: rgba(240, 190, 30, 0.4);
+}
+.pflicht,
+.zielfeld.pflicht:hover:not(:disabled) {
+  border-color: #a34700;
+  background: rgba(235, 110, 20, 0.42);
+}
+.belegt,
+.zielfeld.belegt:hover:not(:disabled) {
+  border: 1px dashed #b03020;
+  background: rgba(220, 60, 40, 0.14);
+}
+.nein,
+.zielfeld.nein:hover:not(:disabled) {
+  border-color: transparent;
+  background: rgba(60, 60, 60, 0.35);
+}
+.statuszeile {
+  min-height: 22px;
+  margin: 10px 0 4px;
+}
+.legende {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-size: 13px;
+}
+.legende span {
+  padding: 1px 10px;
+  border-width: 1px;
+  border-style: solid;
+  border-radius: 6px;
+}
+.legende .belegt {
+  border-style: dashed;
+}
+
+.ablage {
+  overflow: auto;
+  padding: 14px;
+  border-left: 1px solid var(--linie);
+  background: var(--flaeche-zart);
+}
+.ablage h2 {
+  margin-top: 0;
+}
+.ablage h2 > small {
+  display: block;
+  color: var(--leise);
+  font-weight: 400;
+}
+.ablage ul {
+  margin: 8px 0;
+  padding: 0;
+  list-style: none;
+}
+.ablage li {
+  display: flex;
+  gap: 4px;
+  margin-bottom: 6px;
+}
+.karte {
+  display: flex;
+  flex: 1;
+  gap: 10px;
+  align-items: center;
+  min-width: 0;
+  padding: 5px 8px 5px 5px;
+  border-color: var(--linie);
+  text-align: left;
+  cursor: grab;
+}
+.karte .fachmarke {
+  padding: 9px 4px;
+}
+.karte .wer {
+  flex: 1;
+  min-width: 0;
+  font-weight: 600;
+}
+.karte .wer small {
+  display: block;
+  color: var(--leise);
+  font-weight: 400;
+}
+.karte.gewaehlt {
+  border-color: var(--blau);
+  box-shadow:
+    inset 0 0 0 1px var(--blau),
+    0 0 0 3px var(--marker);
+}
+.wohin {
+  padding: 2px 8px;
+  border-color: transparent;
+  background: none;
+  color: var(--blau);
+  font-size: 13.5px;
+}
+.details {
+  margin-bottom: 16px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--linie);
+}
+.details dl {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 3px 12px;
+  margin: 0 0 10px;
+}
+.details dt {
+  color: var(--leise);
+}
+.details dd {
+  margin: 0;
+}
+.details .hilfe {
+  margin-right: 6px;
+}
+
+.gesamt {
+  width: 100%;
+  margin-top: 10px;
+  overflow: auto;
+}
+.gesamt table {
+  width: 100%;
+  min-width: 1090px;
+  border-collapse: collapse;
+  font-size: 13px;
+  table-layout: fixed;
+}
+.gesamt th,
+.gesamt td {
+  height: 40px;
+  padding: 2px 0;
+  border: 1px solid var(--linie-feld);
+  text-align: center;
+  line-height: 1.15;
+}
+.gesamt th {
+  background: var(--flaeche-zart);
+}
+.gesamt td {
+  padding: 0;
+  font-size: 12.5px;
+  font-weight: 600;
+  letter-spacing: -0.5px;
+}
+.gesamt td small {
+  display: block;
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: -0.4px;
+}
+.gesamt .tagesbeginn {
+  border-left: 3px solid #5a628c;
+}
+.gesamt td.konflikt {
+  box-shadow: inset 0 0 0 3px #e00020;
+}
+
+.schritte {
+  max-width: 720px;
+  margin: 16px 0;
+  padding: 0;
+  counter-reset: schritt;
+  list-style: none;
+}
+.schritte li {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  padding: 16px 4px;
+  border-bottom: 1px solid var(--linie);
+  counter-increment: schritt;
+}
+.schritte li::before {
+  content: counter(schritt);
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: var(--blau-zart);
+  color: var(--blau);
+  font-size: 17px;
+  font-weight: 700;
+}
+.schritte .erledigt::before {
+  content: '✓';
+  background: var(--blau);
+  color: #fff;
+}
+.schritte li > div {
+  flex: 1;
+}
+.schritte b {
+  font-size: 16px;
+}
+.schritte p {
+  margin: 1px 0 0;
+}
+.schritte p,
+.schritte span {
+  color: var(--leise);
+}
+
+@media (max-width: 1280px) {
+  .planseite {
+    grid-template-columns: minmax(0, 1fr) 250px;
+  }
+}

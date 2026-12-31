@@ -1,0 +1,210 @@
+/* Eingabeseiten: Tabellen, Sperrzeiten, Meldungen, Dialoglisten */
+.seite {
+  padding: 22px 28px 44px;
+}
+.seite > header {
+  display: flex;
+  gap: 24px;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+.seite > header p {
+  max-width: 72ch;
+  color: var(--leise);
+}
+.seite > header button {
+  white-space: nowrap;
+}
+.leiste {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  align-items: center;
+  margin-bottom: 14px;
+}
+.feldzeile {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  align-items: center;
+  margin: 8px 0;
+}
+.feldzeile > b {
+  min-width: 82px;
+  font-weight: 600;
+}
+.paar {
+  margin-left: 8px;
+  white-space: nowrap;
+}
+
+.daten {
+  border-collapse: collapse;
+}
+.daten th,
+.daten td {
+  padding: 8px 10px;
+  border: solid var(--linie);
+  border-width: 0 0 1px;
+  text-align: left;
+  vertical-align: middle;
+}
+.daten thead th {
+  position: sticky;
+  z-index: 1;
+  top: 0;
+  background: var(--flaeche-zart);
+  font-weight: 600;
+  white-space: nowrap;
+}
+.daten td small {
+  color: var(--leise);
+}
+.daten .bereich > * {
+  background: var(--huelle);
+}
+.daten .eingerueckt {
+  padding-left: 26px;
+}
+.daten .rechts {
+  text-align: right;
+}
+.daten .eng {
+  white-space: nowrap;
+}
+.daten .offen > * {
+  border-bottom: 0;
+  background: var(--blau-zart);
+}
+.daten .editor > td {
+  padding: 6px 16px 14px;
+  background: var(--flaeche-zart);
+}
+.daten .erste > td {
+  padding-bottom: 2px;
+  border-bottom: 0;
+}
+.daten .zweite > td {
+  padding-top: 0;
+  padding-bottom: 12px;
+}
+.daten .zweite .feldzeile {
+  margin: 0;
+}
+.editor fieldset {
+  background: var(--flaeche);
+}
+input.zahl {
+  width: 70px;
+}
+.leitung {
+  display: flex;
+  gap: 6px;
+}
+meter {
+  width: 64px;
+  height: 12px;
+  margin-right: 8px;
+  vertical-align: -1px;
+}
+meter::-webkit-meter-bar {
+  height: 8px;
+  border: 0;
+  border-radius: 4px;
+  background: #dce0f2;
+}
+meter::-webkit-meter-optimum-value {
+  border-radius: 4px;
+  background: var(--blau);
+}
+meter.zuviel::-webkit-meter-optimum-value {
+  background: var(--rot);
+}
+
+.sperrtabelle {
+  border-collapse: collapse;
+  touch-action: none;
+  user-select: none;
+}
+.sperrtabelle th,
+.sperrtabelle td {
+  padding: 0;
+  border: 1px solid var(--linie-feld);
+}
+.sperrtabelle button {
+  width: 124px;
+  height: 46px;
+  border: 0;
+  border-radius: 0;
+}
+.sperrtabelle th button {
+  background: var(--flaeche-zart);
+  font-weight: 600;
+}
+.sperrtabelle tbody th button {
+  width: 58px;
+}
+.sperrtabelle td button:hover:not(:disabled) {
+  filter: brightness(0.93);
+}
+.sperrtabelle .gesperrt:hover:not(:disabled) {
+  background: repeating-linear-gradient(45deg, #ced2e2 0 5px, #e6e8f1 5px 10px);
+}
+.sperrtabelle .ungern:hover:not(:disabled) {
+  background: #fff0b0;
+}
+
+.meldungen {
+  padding: 0;
+  list-style: none;
+}
+.meldungen li {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  min-height: 46px;
+  padding: 4px 6px;
+  border-bottom: 1px solid var(--linie);
+}
+.meldungen b {
+  min-width: 86px;
+  padding: 2px 10px;
+  border-radius: 6px;
+  background: var(--huelle);
+  font-size: 14px;
+  text-align: center;
+}
+.meldungen .fehler b {
+  background: var(--rot);
+  color: #fff;
+}
+.meldungen .warnung b {
+  background: var(--marker);
+  color: #453300;
+}
+.meldungen span {
+  flex: 1;
+  max-width: 100ch;
+}
+
+.staende {
+  padding: 0;
+  list-style: none;
+}
+.staende li {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  justify-content: space-between;
+  padding: 7px 0;
+  border-bottom: 1px solid var(--linie);
+}
+.staende small {
+  display: block;
+  color: var(--leise);
+}
+.erklaerung {
+  margin-bottom: 10px;
+  border-bottom: 1px solid var(--linie);
+}

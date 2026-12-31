@@ -1,0 +1,14 @@
+name: Funktion vorschlagen
+description: Eine Verbesserung für den Schulalltag vorschlagen
+body:
+  - type: textarea
+    id: anlass
+    attributes:
+      label: Was möchtest du bei der Planung erreichen?
+      description: Beschreibe ein erfundenes Beispiel. Bitte keine echten Schuldaten oder Dateien hochladen.
+    validations:
+      required: true
+  - type: textarea
+    id: vorschlag
+    attributes:
+      label: Wie könnte FreePlan dabei helfen?

@@ -1,0 +1,22 @@
+node_modules/
+dist/
+test-results/
+playwright-report/
+coverage/
+*.log
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+.env
+.env.*
+!.env.example
+
+# Lokale Schulprojekte, Downloads und Sicherungen
+*.stundenplan*.json
+Sicherung-*.json
+/schuldaten/
+/projekte/
+/private/
+/backups/
+/release/

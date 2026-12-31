@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8" />
+<title>Stundenplan: Anleitung für die Schule</title>
+<style>
+  body { margin: 0; color: #14183a; font: 12pt/1.5 'Segoe UI', system-ui, Arial, sans-serif; }
+  h1 { margin: 0 0 3mm; font-size: 28pt; line-height: 1.15; }
+  h2 { margin: 0 0 3mm; color: #2b3fd1; font-size: 19pt; line-height: 1.2; }
+  h3 { margin: 5mm 0 1mm; font-size: 13pt; }
+  p { margin: 0 0 3mm; }
+  section { break-before: page; }
+  img { display: block; width: 100%; margin: 3mm 0 4mm; border: 1px solid #a9b1d3; border-radius: 2mm; }
+  li { margin-bottom: 1.6mm; }
+  ol, ul { margin: 0 0 3mm; padding-left: 7mm; }
+  .kasten { margin: 4mm 0; padding: 3mm 5mm; border-radius: 2mm; background: #fff5cf; break-inside: avoid; }
+  .kasten p { margin: 0; }
+  table { width: 100%; border-collapse: collapse; break-inside: avoid; }
+  td { padding: 2mm 3mm; border-bottom: 1px solid #d5d9ec; vertical-align: top; }
+  td:first-child { width: 38%; font-weight: 600; }
+  .haken { padding: 0; list-style: none; }
+  .haken li::before { content: '☐'; margin-right: 3mm; font-size: 14pt; }
+</style>
+</head>
+<body>
+<h1>Stundenplan für die Grundschule</h1>
+<p>Mit diesem Programm erstellst du den Stundenplan für deine Schule. Du trägst ein, wer was unterrichtet, und das Programm baut daraus einen Vorschlag. Danach kannst du jede Stunde mit der Maus verschieben. Doppelbelegungen meldet es dir sofort.</p>
+<img src="bilder/start.jpg" alt="Startseite" />
+<h3>So startest du</h3>
+<ol>
+  <li>Kopiere die Datei <b>Stundenplan.html</b> auf den Schulrechner, zum Beispiel von einem USB-Stick.</li>
+  <li>Klicke doppelt darauf. Sie öffnet sich in Edge oder Chrome. Installieren musst du nichts, Internet brauchst du auch nicht.</li>
+  <li>Zum Kennenlernen: <b>Beispielschule ansehen</b>. Dort ist alles erfunden, du kannst nichts kaputt machen.</li>
+  <li>Für deine Schule: <b>Neuen Stundenplan beginnen</b>.</li>
+</ol>
+<div class="kasten"><p><b>Bau zuerst einen alten Plan nach.</b> So merkst du in Ruhe, ob alles abgebildet ist, was ihr braucht. Verlass dich beim ersten Mal nicht nur auf das Programm.</p></div>
+
+<section>
+<h2>1. Lehrkräfte und Klassen eintragen</h2>
+<p>Klicke links auf <b>Lehrkräfte</b> und dann auf <b>Lehrkraft hinzufügen</b>. Trage nur Kürzel ein, keine Namen.</p>
+<img src="bilder/lehrkraefte.jpg" alt="Seite Lehrkräfte" />
+<ul>
+  <li><b>Stunden pro Woche:</b> „volle Stelle“, „halbe Stelle“ oder eine eigene Zahl.</li>
+  <li><b>Davon ohne Unterricht:</b> zum Beispiel Stunden für die Schulleitung.</li>
+  <li><b>Fächer:</b> anklicken, was die Lehrkraft geben kann.</li>
+</ul>
+<p>Unter <b>Klassen</b> wählst du danach eine oder zwei Klassenlehrkräfte und den Klassenraum aus. Unter <b>Zeiten</b> trägst du ein, wann eure Stunden beginnen und enden. Die Zeiten, die dort schon stehen, sind nur Platzhalter.</p>
+<div class="kasten"><p><b>Etwas unklar?</b> Fahre mit der Maus über ein Fragezeichen. Dort steht eine kurze Erklärung.</p></div>
+</section>
+
+<section>
+<h2>2. Eintragen, wann etwas nicht geht</h2>
+<p>Unter <b>Sperrzeiten</b> legst du fest, wann eine Lehrkraft, eine Klasse oder ein Raum nicht verfügbar ist. Hier hat die Lehrkraft „Cre“ freitags frei.</p>
+<img src="bilder/sperrzeiten.jpg" alt="Seite Sperrzeiten" />
+<ul>
+  <li>Ein Klick macht ein Feld <b>gesperrt</b>, der nächste <b>ungern</b>, der dritte wieder frei.</li>
+  <li>Ein Klick auf „Freitag“ sperrt den ganzen Tag.</li>
+  <li>Sperre auch die Turnhalle und das Schwimmbad zu allen Zeiten, in denen eure Schule sie nicht nutzen kann.</li>
+  <li>Hat jemand feste freie Tage, trage sie hier ein. Je genauer du bist, desto leichter findet das Programm einen Plan.</li>
+</ul>
+<p>Schreibe nirgends Gründe auf. Das Programm braucht sie nicht.</p>
+</section>
+
+<section>
+<h2>3. Unterricht verteilen</h2>
+<p>Klicke unter <b>Unterricht</b> auf <b>Aus Stundentafel ergänzen</b>. Damit bekommt jede Klasse ihre Fächer nach der Stundentafel für NRW. Bei jedem Eintrag wählst du über <b>Bearbeiten</b> die Lehrkraft aus.</p>
+<img src="bilder/unterricht.jpg" alt="Seite Unterricht" />
+<table>
+  <tr><td>Zwei Lehrkräfte gemeinsam in der Klasse</td><td>Beide in derselben Gruppe anklicken. Gilt das nur für einige Stunden, vorher „In zwei Teile aufteilen“ wählen.</td></tr>
+  <tr><td>Religion in gemischten Kursen</td><td>Alle beteiligten Klassen anklicken und „Parallele Gruppe hinzufügen“ wählen.</td></tr>
+  <tr><td>Förderung einzelner Kinder während des Unterrichts</td><td>„Zusatzförderung“ ankreuzen.</td></tr>
+  <tr><td>Schwimmen</td><td>Neuen Unterricht mit dem Fach Schwimmen anlegen und die Sportstunden der Klasse entsprechend kürzen.</td></tr>
+</table>
+</section>
+
+<section>
+<h2>4. Den Plan bauen lassen</h2>
+<p>Schau zuerst unter <b>Prüfung</b> nach. Fehler sind rot, behebe sie vor dem Planen. Klicke dann oben rechts auf <b>Automatisch planen</b> und auf <b>Planung starten</b>.</p>
+<img src="bilder/planen.jpg" alt="Fenster Automatisch planen" />
+<h3>Wenn nicht alles klappt</h3>
+<ul>
+  <li>Starte noch einmal oder wähle mehr Rechenzeit. Jeder Versuch läuft etwas anders.</li>
+  <li>Lies die Erklärung im Ergebnis. Dort steht, was im Weg ist.</li>
+  <li>Klappt es bei freien Tagen nicht, trage den freien Tag selbst als Sperrzeit ein, statt ihn offen zu lassen.</li>
+  <li>Unter <b>Regeln</b> kannst du eine Pflicht in einen Wunsch ändern. Dort kannst du auch „Klassen beginnen zur 1. Stunde“ zur Pflicht machen.</li>
+</ul>
+<p>Manche Vorgaben passen zusammen einfach nicht. Das Programm erkennt das nicht in jedem Fall vorher.</p>
+</section>
+
+<section>
+<h2>5. Von Hand ändern</h2>
+<p>Klicke eine Stunde an und dann das Feld, in das sie soll. Oder ziehe sie mit der Maus dorthin.</p>
+<img src="bilder/verschieben.jpg" alt="Stundenplan mit gewählter Stunde und farbigen Zielfeldern" />
+<table>
+  <tr><td>Grün</td><td>Passt.</td></tr>
+  <tr><td>Gelb</td><td>Geht, aber ein Wunsch wird nicht erfüllt.</td></tr>
+  <tr><td>Orange</td><td>Geht, verletzt aber eine Pflichtregel.</td></tr>
+  <tr><td>Rot gestrichelt</td><td>Hier liegt schon etwas. Das Programm tauscht oder fragt nach.</td></tr>
+  <tr><td>Grau</td><td>Nicht möglich.</td></tr>
+</table>
+<p style="margin-top:3mm"><b>Fixieren</b> hält eine Stunde fest, auch wenn du neu planen lässt. Mit <b>Rückgängig</b> nimmst du Änderungen Schritt für Schritt zurück.</p>
+</section>
+
+<section>
+<h2>6. Speichern und drucken</h2>
+<p>Klicke oben auf <b>Speichern</b> und wähle einen geschützten Ordner. Steht oben „nicht gespeichert“, fehlen in der Datei noch Änderungen. Zum Weiterarbeiten klickst du auf <b>Öffnen</b>. Lege ab und zu über <b>Projekt …</b> eine Sicherungskopie an.</p>
+<img src="bilder/drucken.jpg" alt="Seite Drucken" />
+<p>Unter <b>Drucken</b> bekommst du Pläne für Klassen, Lehrkräfte, Räume oder die ganze Schule. Für eine PDF wählst du im Druckfenster „Als PDF speichern“.</p>
+<p><b>Neues Halbjahr:</b> Klicke oben auf „1. Halbjahr“ und dann auf „Halbjahre verwalten …“. Dort kopierst du den bisherigen Plan und änderst nur, was neu ist.</p>
+</section>
+
+<section>
+<h2>Bevor der Plan aushängt</h2>
+<ul class="haken">
+  <li>Unter „Prüfung“ steht kein Fehler mehr.</li>
+  <li>Unter „Noch zu setzen“ ist nichts mehr offen.</li>
+  <li>Eine zweite Person hat den Plan durchgesehen.</li>
+  <li>Jede Lehrkraft hat ihren eigenen Plan kontrolliert.</li>
+  <li>Die Datei ist gespeichert, und es gibt eine Sicherungskopie.</li>
+</ul>
+<h3>Daran musst du selbst denken</h3>
+<p>Das Programm plant den normalen Wochenplan. Es kennt keine Vertretungen, keine Pausenaufsichten und keine Fahrt- oder Umkleidezeiten beim Schwimmen. Es weiß auch nicht, ob ein Kind in zwei Fördergruppen gleichzeitig sein müsste. Konferenzen kannst du als Sperrzeit eintragen.</p>
+<h3>Datenschutz</h3>
+<ul>
+  <li>Alles bleibt auf eurem Rechner. Das Programm sendet nichts ins Internet.</li>
+  <li>Trage nur Kürzel ein und keine Daten von Kindern.</li>
+  <li>Auch Kürzel, Teilzeit und freie Tage sind Personaldaten. Die Projektdatei ist nicht verschlüsselt. Nutze deshalb einen dienstlichen Rechner und einen geschützten Ordner.</li>
+  <li>Auf dem Rechner bleiben zusätzlich Kopien im Browser. An einem gemeinsam genutzten Rechner löschst du sie unter „Projekt …“ mit „Lokale Kopien löschen“.</li>
+  <li>Sprecht den Einsatz vorher mit der oder dem Datenschutzbeauftragten ab.</li>
+</ul>
+</section>
+</body>
+</html>

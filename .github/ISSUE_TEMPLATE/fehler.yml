@@ -1,0 +1,29 @@
+name: Fehler melden
+description: Ein Problem mit FreePlan nachvollziehbar beschreiben
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Diese Meldung ist öffentlich.** Bitte verwende die Beispielschule.
+        Keine echten Daten, Projektdateien oder Screenshots aus dem Schulbetrieb anhängen.
+        Für Sicherheitsprobleme bitte die Hinweise in SECURITY.md beachten.
+  - type: input
+    id: umgebung
+    attributes:
+      label: FreePlan-Version, Betriebssystem und Browser
+      placeholder: z. B. 0.9.0-beta.1, Windows 11, Edge
+    validations:
+      required: true
+  - type: textarea
+    id: schritte
+    attributes:
+      label: Wie lässt sich der Fehler mit erfundenen Daten nachstellen?
+      description: Bei Planungsproblemen helfen die Zahl der Klassen und Lehrkräfte, die Regeln und die gewählte Rechenzeit.
+    validations:
+      required: true
+  - type: textarea
+    id: ergebnis
+    attributes:
+      label: Was hast du erwartet und was ist passiert?
+    validations:
+      required: true

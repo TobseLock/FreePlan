@@ -1,0 +1,336 @@
+/* Farben, Schrift und die Grundform aller Bedienelemente */
+:root {
+  --blau: #2b3fd1;
+  --blau-dunkel: #1f2fa6;
+  --blau-zart: #e5e9ff;
+  --tinte: #14183a;
+  --leise: #535a7c;
+  --huelle: #eceffb;
+  --flaeche: #ffffff;
+  --flaeche-zart: #f6f7fd;
+  --linie: #d5d9ec;
+  --linie-feld: #a9b1d3;
+  --marker: #ffd84d;
+  --rot: #b3132b;
+  --rot-zart: #fdebed;
+  --gelb-zart: #fff5cf;
+  --gelb-rand: #d9b13b;
+
+  --ecke: 8px;
+  --ecke-gross: 14px;
+  --schatten: 0 10px 34px rgba(20, 24, 58, 0.24);
+
+  font:
+    15px/1.45 'Segoe UI Variable Text',
+    'Segoe UI',
+    system-ui,
+    Tahoma,
+    sans-serif;
+  color: var(--tinte);
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: var(--huelle);
+}
+
+h1 {
+  margin: 0;
+  font-size: 25px;
+  line-height: 1.25;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+h2 {
+  margin: 22px 0 8px;
+  font-size: 17px;
+  font-weight: 650;
+}
+h3 {
+  margin: 18px 0 6px;
+  font-size: 15px;
+}
+h4 {
+  margin: 12px 0 2px;
+  font-size: 14px;
+}
+p {
+  margin: 6px 0;
+}
+small {
+  font-size: 13px;
+}
+
+button,
+select,
+input {
+  font: inherit;
+  color: inherit;
+}
+button,
+select,
+input:not([type='checkbox'], [type='radio'], [type='color']) {
+  min-height: 36px;
+  padding: 6px 12px;
+  border: 1px solid var(--linie-feld);
+  border-radius: var(--ecke);
+  background: var(--flaeche);
+}
+input[type='checkbox'],
+input[type='radio'] {
+  width: 18px;
+  height: 18px;
+  vertical-align: -4px;
+  accent-color: var(--blau);
+}
+label > input:not([type='checkbox'], [type='radio']) {
+  margin-left: 6px;
+}
+input[type='color'] {
+  width: 44px;
+  height: 32px;
+  padding: 2px;
+  border: 1px solid var(--linie-feld);
+  border-radius: 6px;
+  background: var(--flaeche);
+  cursor: pointer;
+}
+button {
+  cursor: pointer;
+}
+button:hover:not(:disabled) {
+  border-color: var(--blau);
+  background: var(--blau-zart);
+}
+button:disabled {
+  color: #7d84a3;
+  background: transparent;
+  border-color: var(--linie);
+  cursor: default;
+}
+button.haupt {
+  border-color: var(--blau);
+  background: var(--blau);
+  color: #fff;
+  font-weight: 600;
+}
+button.haupt:hover:not(:disabled) {
+  background: var(--blau-dunkel);
+}
+button.haupt:disabled {
+  border-color: #a7aed6;
+  background: #a7aed6;
+}
+button.weg {
+  border-color: transparent;
+  background: none;
+  color: var(--rot);
+}
+button.weg:hover:not(:disabled) {
+  border-color: var(--rot);
+  background: var(--rot-zart);
+}
+button.link {
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  font-weight: 700;
+  text-decoration: underline;
+}
+:focus-visible {
+  outline: 3px solid #e08600;
+  outline-offset: 2px;
+}
+
+.symbol {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Mehrere Möglichkeiten in einer Leiste, genau eine ist gewählt */
+.umschalter {
+  display: inline-flex;
+  gap: 2px;
+  padding: 3px;
+  border-radius: 10px;
+  background: var(--huelle);
+}
+.umschalter button {
+  min-height: 32px;
+  padding: 4px 14px;
+  border-color: transparent;
+  background: none;
+}
+.umschalter button[aria-pressed='true'] {
+  background: var(--blau);
+  color: #fff;
+  font-weight: 600;
+}
+
+/* Beliebig viele an- und abwählen */
+.mehrfach {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+.mehrfach button {
+  min-height: 30px;
+  padding: 2px 10px;
+  font-size: 14px;
+}
+.mehrfach button[aria-pressed='true'] {
+  border-color: var(--blau);
+  background: var(--blau);
+  color: #fff;
+  font-weight: 600;
+}
+
+.hilfe {
+  display: inline-block;
+  margin-left: 3px;
+}
+.hilfe > button {
+  width: 20px;
+  min-height: 20px;
+  height: 20px;
+  padding: 0;
+  border-color: #8c97cf;
+  border-radius: 50%;
+  color: var(--blau);
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1;
+  cursor: help;
+}
+.hilfe [role='tooltip'] {
+  position: fixed;
+  z-index: 60;
+  padding: 11px 14px;
+  border-radius: 10px;
+  background: var(--tinte);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.45;
+  text-align: left;
+  white-space: normal;
+  pointer-events: none;
+}
+
+.leer,
+.klein {
+  color: var(--leise);
+}
+.klein {
+  font-size: 13.5px;
+}
+.rot {
+  color: var(--rot);
+  font-weight: 600;
+}
+.kasten {
+  margin: 10px 0;
+  padding: 10px 14px;
+  border: 1px solid;
+  border-radius: 10px;
+}
+ul.kasten {
+  padding-left: 32px;
+}
+.kasten.warnung {
+  border-color: var(--gelb-rand);
+  background: var(--gelb-zart);
+}
+.kasten.fehler {
+  border-color: #dd8a95;
+  background: var(--rot-zart);
+}
+.knoepfe {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.fachmarke {
+  display: inline-block;
+  min-width: 48px;
+  padding: 4px 8px;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 700;
+  text-align: center;
+  box-shadow: inset 0 0 0 1px rgba(20, 24, 58, 0.28);
+}
+
+dialog {
+  width: 620px;
+  max-width: 94vw;
+  padding: 0;
+  border: 0;
+  border-radius: var(--ecke-gross);
+  box-shadow: var(--schatten);
+  color: var(--tinte);
+}
+dialog.breit {
+  width: 760px;
+}
+dialog::backdrop {
+  background: rgba(20, 24, 58, 0.45);
+}
+dialog h2 {
+  margin: 0;
+  padding: 22px 26px 4px;
+  font-size: 21px;
+}
+.dialoginhalt {
+  max-height: 65vh;
+  overflow: auto;
+  padding: 8px 26px 20px;
+}
+.dialogknoepfe {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: flex-end;
+  padding: 14px 26px;
+  background: var(--flaeche-zart);
+}
+fieldset {
+  margin: 12px 0;
+  padding: 8px 14px 10px;
+  border: 1px solid var(--linie);
+  border-radius: 10px;
+}
+legend {
+  padding: 0 6px;
+  font-weight: 600;
+}
+fieldset label {
+  display: block;
+  margin: 6px 0;
+}
+
+.toast {
+  position: fixed;
+  z-index: 50;
+  bottom: 26px;
+  left: 50%;
+  max-width: 80vw;
+  padding: 12px 20px;
+  border-radius: 10px;
+  background: var(--tinte);
+  color: #fff;
+  box-shadow: var(--schatten);
+  transform: translateX(-50%);
+}
+.toast.fehler {
+  background: var(--rot);
+}
